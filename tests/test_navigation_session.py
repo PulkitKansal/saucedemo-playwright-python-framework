@@ -44,10 +44,10 @@ def test_about_link_opens_external_sauce_labs_site(logged_in):
 @pytest.mark.edge
 def test_direct_inventory_url_without_login_redirects_to_login(app):
     app.page.goto(f"{app.base_url}/inventory.html")
-    assert app.page.locator('[data-test="login-button"]').is_visible()
+    app.login_page.expect_loaded()
 
 @pytest.mark.navigation
 @pytest.mark.edge
 def test_direct_cart_url_without_login_redirects_to_login(app):
     app.page.goto(f"{app.base_url}/cart.html")
-    assert app.page.locator('[data-test="login-button"]').is_visible()
+    app.login_page.expect_loaded()

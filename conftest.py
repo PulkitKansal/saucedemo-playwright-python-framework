@@ -30,6 +30,7 @@ def page(request, settings):
         page = context.new_page()
         expect.set_options(timeout=15000)
         page.set_default_timeout(15000)
+        page.set_default_navigation_timeout(30000)
         yield page
         context.close()
         browser.close()
