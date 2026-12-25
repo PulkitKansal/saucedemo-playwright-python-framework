@@ -1,32 +1,64 @@
+
 name: SauceDemo Python Playwright
+
 on:
   push:
     branches: [main, master]
   pull_request:
   workflow_dispatch:
+
 jobs:
   regression:
     runs-on: ubuntu-latest
+
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Install browser
+
+      - name: Install Playwright browser
         run: playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Create report directory
+        run: mkdir -p reports
+
       - name: Run regression suite
-        run: pytest --browser=${{ matrix.browser }} --html=report-${{ matrix.browser }}.html --self-contained-html
-      - name: Upload report
+        run: |
+          pytest \
+            --browser=${{ matrix.browser }} \
+            --html=reports/report-${{ matrix.browser }}.html \
+            --self-contained-html
+
+      - name: Upload HTML report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pytest-report-${{ matrix.browser }}
-          path: report-${{ matrix.browser }}.html
+          path: reports/report-${{ matrix.browser }}.html
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-diagnostics-${{ matrix.browser }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
