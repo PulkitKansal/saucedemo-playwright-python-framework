@@ -1,0 +1,27 @@
+TC_ID,Module,Scenario,Priority,Automation
+SD-AUTH-001,Authentication,Valid standard user login,P0,Yes
+SD-AUTH-002,Authentication,Locked out user blocked,P0,Yes
+SD-AUTH-003,Authentication,Invalid username and password,P1,Yes
+SD-AUTH-004,Authentication,Blank username,P1,Yes
+SD-AUTH-005,Authentication,Blank password,P1,Yes
+SD-AUTH-006,Authentication,Password masked,P2,Yes
+SD-INV-001,Inventory,Exactly six products displayed,P0,Yes
+SD-INV-002,Inventory,Sort names ascending and descending,P1,Yes
+SD-INV-003,Inventory,Sort prices low-high and high-low,P1,Yes
+SD-INV-004,Inventory,Open each product detail,P1,Yes
+SD-CART-001,Cart,Add one product,P0,Yes
+SD-CART-002,Cart,Add multiple products,P0,Yes
+SD-CART-003,Cart,Remove product from inventory,P1,Yes
+SD-CART-004,Cart,Remove product from cart,P1,Yes
+SD-CHECK-001,Checkout,Complete order successfully,P0,Yes
+SD-CHECK-002,Checkout,Validate missing first name,P0,Yes
+SD-CHECK-003,Checkout,Validate missing last name,P0,Yes
+SD-CHECK-004,Checkout,Validate missing postal code,P0,Yes
+SD-CHECK-005,Checkout,Verify subtotal tax and total,P0,Yes
+SD-NAV-001,Navigation,Logout,P0,Yes
+SD-NAV-002,Navigation,Reset app state,P1,Yes
+SD-NAV-003,Navigation,Protected page redirects without login,P0,Yes
+SD-PER-001,Personas,Problem user behavior,P1,Partial
+SD-PER-002,Personas,Performance glitch user login,P1,Yes
+SD-PER-003,Personas,Error user login,P1,Yes
+SD-PER-004,Personas,Visual user login,P1,Yes

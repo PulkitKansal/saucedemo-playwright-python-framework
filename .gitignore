@@ -1,0 +1,27 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+
+# VS Code
+.vscode/
+
+# Playwright generated results
+playwright-report/
+test-results/
+
+# Reports: ignore all except the selected sample
+reports/*
+!reports/sample-report.html
+
+# Other generated files
+.coverage
+htmlcov/
