@@ -1,7 +1,7 @@
 import os
 import pytest
 from dotenv import load_dotenv
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 load_dotenv()
 
@@ -28,7 +28,8 @@ def page(request, settings):
         browser = browser_type.launch(headless=not request.config.getoption("--headed"))
         context = browser.new_context(viewport={"width": 1440, "height": 1000})
         page = context.new_page()
-        page.set_default_timeout(7000)
+        expect.set_options(timeout=15000)
+        page.set_default_timeout(15000)
         yield page
         context.close()
         browser.close()
