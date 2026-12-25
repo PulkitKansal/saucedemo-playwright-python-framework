@@ -1,5 +1,9 @@
 # SauceDemo — Complete Python + Playwright UI Automation Framework
 
+![Playwright CI](https://github.com/PulkitKansal/saucedemo-playwright-python-framework/actions/workflows/python-playwright.yml/badge.svg?branch=main)
+
+**Python | Playwright | Pytest | Page Object Model | GitHub Actions**
+
 A portfolio-ready, page-object-based regression suite for the public SauceDemo demo store. It focuses on user-visible behaviour: authentication, product catalogue, sorting, product details, cart, checkout, order confirmation, menu actions, logout and route protection.
 
 > **Scope note:** SauceDemo is a demonstration storefront, not a full production commerce system. This repository automates the functionality exposed by its UI. It does not claim to test internal services, real payment processing, production security controls, or every possible implementation-level edge case. The public demo can change; selectors and expected behaviour may need maintenance.
