@@ -12,10 +12,17 @@ class InventoryPage(BasePage):
     product_price = ".inventory_item_price"
     sort_control = '[data-test="product-sort-container"]'
 
-    def expect_loaded(self):
-        expect(self.page).to_have_url(self.inventory_url)
-        expect(self.page.locator(self.inventory_list)).to_be_visible()
-        expect(self.page.locator(self.inventory_item).first).to_be_visible()
+    def expect_loaded(self, timeout=10000):
+        expect(self.page).to_have_url(
+            self.inventory_url,
+            timeout=timeout
+        )
+        expect(self.page.locator(self.inventory_list)).to_be_visible(
+            timeout=timeout
+        )
+        expect(self.page.locator(self.inventory_item).first).to_be_visible(
+            timeout=timeout
+        )
 
     def products(self):
         return self.page.locator(self.inventory_item)

@@ -7,7 +7,10 @@ USERS = ["standard_user", "problem_user", "performance_glitch_user", "error_user
 @pytest.mark.parametrize("username", USERS)
 def test_valid_demo_personas_can_login(app, username):
     app.login(username)
-    app.inventory.expect_loaded()
+
+    timeout = 30000 if username == "performance_glitch_user" else 10000
+
+    app.inventory.expect_loaded(timeout=timeout)
 
 @pytest.mark.auth
 @pytest.mark.persona
